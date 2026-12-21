@@ -1,0 +1,38 @@
+#include "mellow_cove.hh"
+
+void accept_binary_multiple_of_three() {
+    std::vector<std::string> inputs = {"0", "11", "110", "1010", "1111", "100100", "1"};
+    int accepted = 0;
+    for (const std::string& bits : inputs) {
+        int state = 0;
+        for (char b : bits) {
+            int bit = b - '0';
+            if (state == 0) state = bit ? 1 : 0;
+            else if (state == 1) state = bit ? 0 : 2;
+            else state = bit ? 2 : 1;
+        }
+        if (state == 0) accepted++;
+    }
+    int result = accepted;
+    (void)result;
+}
+
+void simulate_langton_ant() {
+    const int size = 25;
+    std::vector<std::vector<int>> board(size, std::vector<int>(size, 0));
+    int x = size / 2, y = size / 2, dir = 0;
+    const int dx[4] = {0, 1, 0, -1};
+    const int dy[4] = {-1, 0, 1, 0};
+    int turns_right = 0;
+    for (int step = 0; step < 300; ++step) {
+        if (board[y][x] == 0) { dir = (dir + 1) % 4; turns_right++; board[y][x] = 1; }
+        else { dir = (dir + 3) % 4; board[y][x] = 0; }
+        x += dx[dir];
+        y += dy[dir];
+        if (x < 0 || y < 0 || x >= size || y >= size) break;
+    }
+    int black_cells = 0;
+    for (const auto& row : board) for (int v : row) black_cells += v;
+    int result = black_cells * 1000 + turns_right;
+    (void)result;
+}

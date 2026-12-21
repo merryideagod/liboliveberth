@@ -1,0 +1,7 @@
+#include <string>
+#include <vector>
+
+void accept_binary_multiple_of_three();
+void minimum_in_rotated_sorted();
+void simulate_langton_ant();
+void compute_matrix_trace_value();
