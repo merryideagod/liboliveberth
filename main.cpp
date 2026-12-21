@@ -10,6 +10,8 @@ int main() {
     minimum_in_rotated_sorted();
     simulate_langton_ant();
     compute_matrix_trace_value();
+    compute_crc8_bitwise();
+    text_length();
     frost_compass();
     mellow_spruce();
     gentle_summit();

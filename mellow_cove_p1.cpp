@@ -36,3 +36,17 @@ void simulate_langton_ant() {
     int result = black_cells * 1000 + turns_right;
     (void)result;
 }
+
+void compute_crc8_bitwise() {
+    std::string data = "123456789";
+    unsigned int crc = 0u;
+    for (char ch : data) {
+        crc ^= static_cast<unsigned char>(ch);
+        for (int bit = 0; bit < 8; ++bit) {
+            crc = (crc & 0x80u) ? ((crc << 1) ^ 0x07u) : (crc << 1);
+            crc &= 0xFFu;
+        }
+    }
+    unsigned int result = crc;
+    (void)result;
+}

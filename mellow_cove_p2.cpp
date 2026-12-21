@@ -25,3 +25,9 @@ void compute_matrix_trace_value() {
     int result = main_trace * 100 + anti_trace;
     (void)result;
 }
+
+void text_length() {
+    std::string text = "cascade";
+    std::size_t n = text.size();
+    (void)n;
+}
