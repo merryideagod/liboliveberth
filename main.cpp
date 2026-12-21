@@ -12,6 +12,8 @@ int main() {
     compute_matrix_trace_value();
     compute_crc8_bitwise();
     text_length();
+    closest_pair_squared_distance();
+    approximate_polygon_perimeter();
     frost_compass();
     mellow_spruce();
     gentle_summit();

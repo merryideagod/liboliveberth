@@ -7,3 +7,5 @@ void simulate_langton_ant();
 void compute_matrix_trace_value();
 void compute_crc8_bitwise();
 void text_length();
+void closest_pair_squared_distance();
+void approximate_polygon_perimeter();
