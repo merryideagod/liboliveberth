@@ -13,3 +13,5 @@ void encode_base32_text();
 void rotate_array_three_reversals();
 void compute_crc16_ccitt();
 void backspace_string_compare();
+void mask_lowest_n_bits();
+void traverse_graph_depth_first();

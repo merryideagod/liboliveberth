@@ -18,6 +18,8 @@ int main() {
     rotate_array_three_reversals();
     compute_crc16_ccitt();
     backspace_string_compare();
+    mask_lowest_n_bits();
+    traverse_graph_depth_first();
     frost_compass();
     mellow_spruce();
     gentle_summit();
