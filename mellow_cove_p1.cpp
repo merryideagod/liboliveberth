@@ -90,3 +90,24 @@ void encode_base32_text() {
     std::size_t result = encoded.size();
     (void)result;
 }
+
+void compute_crc16_ccitt() {
+    std::string data = "123456789";
+    unsigned int crc = 0xFFFFu;
+    std::vector<unsigned int> trace;
+    for (char ch : data) {
+        unsigned int top = crc >> 8;
+        crc = ((crc << 8) & 0xFFFFu) ^ (static_cast<unsigned int>(static_cast<unsigned char>(ch)) << 8);
+        crc ^= top << 8;
+        for (int bit = 0; bit < 8; ++bit) {
+            bool high_set = (crc & 0x8000u) != 0u;
+            crc = (crc << 1) & 0xFFFFu;
+            if (high_set) {
+                crc ^= 0x1021u;
+            }
+        }
+        trace.push_back(crc);
+    }
+    unsigned int result = trace.empty() ? crc : trace.back();
+    (void)result;
+}

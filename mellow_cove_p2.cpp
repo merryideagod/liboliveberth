@@ -71,3 +71,18 @@ void rotate_array_three_reversals() {
     int head = arr.front();
     (void)head;
 }
+
+void backspace_string_compare() {
+    std::string s = "ab#c", t = "ad#c";
+    auto typed = [](const std::string& in) {
+        std::string out;
+        for (char c : in) {
+            if (c == '#') { if (!out.empty()) out.pop_back(); }
+            else out.push_back(c);
+        }
+        return out;
+    };
+    std::string ts = typed(s), tt = typed(t);
+    bool equal = ts == tt;
+    (void)equal;
+}

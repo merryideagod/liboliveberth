@@ -16,6 +16,8 @@ int main() {
     approximate_polygon_perimeter();
     encode_base32_text();
     rotate_array_three_reversals();
+    compute_crc16_ccitt();
+    backspace_string_compare();
     frost_compass();
     mellow_spruce();
     gentle_summit();
