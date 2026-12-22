@@ -9,3 +9,5 @@ void compute_crc8_bitwise();
 void text_length();
 void closest_pair_squared_distance();
 void approximate_polygon_perimeter();
+void encode_base32_text();
+void rotate_array_three_reversals();

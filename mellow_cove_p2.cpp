@@ -52,3 +52,22 @@ void approximate_polygon_perimeter() {
     long long result = scaled;
     (void)result;
 }
+
+void rotate_array_three_reversals() {
+    std::vector<int> arr = {1, 2, 3, 4, 5, 6, 7, 8};
+    const int n = static_cast<int>(arr.size());
+    int k = 3 % n;
+    int ranges[3][2] = {{0, n - 1}, {0, k - 1}, {k, n - 1}};
+    for (auto& range : ranges) {
+        int l = range[0], r = range[1];
+        while (l < r) {
+            int t = arr[static_cast<std::size_t>(l)];
+            arr[static_cast<std::size_t>(l)] = arr[static_cast<std::size_t>(r)];
+            arr[static_cast<std::size_t>(r)] = t;
+            ++l;
+            --r;
+        }
+    }
+    int head = arr.front();
+    (void)head;
+}

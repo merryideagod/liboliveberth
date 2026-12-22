@@ -14,6 +14,8 @@ int main() {
     text_length();
     closest_pair_squared_distance();
     approximate_polygon_perimeter();
+    encode_base32_text();
+    rotate_array_three_reversals();
     frost_compass();
     mellow_spruce();
     gentle_summit();
