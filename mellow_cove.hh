@@ -19,3 +19,5 @@ void count_knight_minimum_moves();
 void shift_letters_cumulative();
 void detect_perfect_power();
 void compute_cuboid_volume();
+void expand_sqrt_continued_fraction();
+void sort_vertices_kahn_order();

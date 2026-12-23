@@ -24,6 +24,8 @@ int main() {
     shift_letters_cumulative();
     detect_perfect_power();
     compute_cuboid_volume();
+    expand_sqrt_continued_fraction();
+    sort_vertices_kahn_order();
     frost_compass();
     mellow_spruce();
     gentle_summit();

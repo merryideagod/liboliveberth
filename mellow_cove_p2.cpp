@@ -130,3 +130,22 @@ void compute_cuboid_volume() {
     long long result = total_volume * 1000 + total_surface;
     (void)result;
 }
+
+void sort_vertices_kahn_order() {
+    const int n = 6;
+    std::vector<std::vector<int>> adj(n);
+    adj[5] = {0, 2}; adj[4] = {0, 1}; adj[2] = {3}; adj[3] = {1};
+    std::vector<int> indegree(n, 0);
+    for (int u = 0; u < n; ++u) for (int v : adj[u]) indegree[v]++;
+    std::vector<int> ready;
+    for (int v = 0; v < n; ++v) if (indegree[v] == 0) ready.push_back(v);
+    std::vector<int> order;
+    for (std::size_t head = 0; head < ready.size(); ++head) {
+        int u = ready[head];
+        order.push_back(u);
+        for (int v : adj[u]) if (--indegree[v] == 0) ready.push_back(v);
+    }
+    int result = static_cast<int>(order.size()) == n ? 0 : -1;
+    for (int v : order) result = result * 10 + v;
+    (void)result;
+}

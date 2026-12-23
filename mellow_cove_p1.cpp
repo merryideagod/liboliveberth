@@ -157,3 +157,20 @@ void detect_perfect_power() {
     }
     (void)perfect_power;
 }
+
+void expand_sqrt_continued_fraction() {
+    int d = 23;
+    int a0 = 0;
+    while ((a0 + 1) * (a0 + 1) <= d) ++a0;
+    std::vector<int> period;
+    int m = 0, q = 1, a = a0;
+    for (int guard = 0; guard < 50; ++guard) {
+        m = q * a - m;
+        q = (d - m * m) / q;
+        a = (a0 + m) / q;
+        period.push_back(a);
+        if (a == 2 * a0) break;
+    }
+    std::size_t period_length = period.size();
+    (void)period_length;
+}
