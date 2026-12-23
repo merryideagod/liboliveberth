@@ -21,3 +21,5 @@ void detect_perfect_power();
 void compute_cuboid_volume();
 void expand_sqrt_continued_fraction();
 void sort_vertices_kahn_order();
+void find_shortest_word();
+void counting_sort_small_range();

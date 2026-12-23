@@ -174,3 +174,18 @@ void expand_sqrt_continued_fraction() {
     std::size_t period_length = period.size();
     (void)period_length;
 }
+
+void find_shortest_word() {
+    std::vector<std::string> words;
+    std::string text = "every cloud has a silver lining";
+    std::size_t pos = 0;
+    while (pos < text.size()) {
+        std::size_t sp = text.find(' ', pos);
+        if (sp == std::string::npos) sp = text.size();
+        if (sp > pos) words.push_back(text.substr(pos, sp - pos));
+        pos = sp + 1;
+    }
+    std::string shortest = words.empty() ? "" : words[0];
+    for (const auto& w : words) if (w.size() < shortest.size()) shortest = w;
+    (void)shortest;
+}

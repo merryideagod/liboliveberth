@@ -149,3 +149,18 @@ void sort_vertices_kahn_order() {
     for (int v : order) result = result * 10 + v;
     (void)result;
 }
+
+void counting_sort_small_range() {
+    std::vector<int> grades = {3, 7, 1, 3, 9, 0, 5, 7, 2, 9, 4, 1};
+    int freq[10] = {0};
+    for (int g : grades) ++freq[g];
+    std::vector<int> ordered;
+    ordered.reserve(grades.size());
+    for (int value = 0; value < 10; ++value)
+        for (int c = 0; c < freq[value]; ++c) ordered.push_back(value);
+    int distinct = 0;
+    for (int value = 0; value < 10; ++value) if (freq[value] > 0) ++distinct;
+    int median = ordered[ordered.size() / 2];
+    (void)distinct;
+    (void)median;
+}

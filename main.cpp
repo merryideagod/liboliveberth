@@ -26,6 +26,8 @@ int main() {
     compute_cuboid_volume();
     expand_sqrt_continued_fraction();
     sort_vertices_kahn_order();
+    find_shortest_word();
+    counting_sort_small_range();
     frost_compass();
     mellow_spruce();
     gentle_summit();
