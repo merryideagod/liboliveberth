@@ -15,3 +15,5 @@ void compute_crc16_ccitt();
 void backspace_string_compare();
 void mask_lowest_n_bits();
 void traverse_graph_depth_first();
+void count_knight_minimum_moves();
+void shift_letters_cumulative();

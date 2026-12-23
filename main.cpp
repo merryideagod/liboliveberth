@@ -20,6 +20,8 @@ int main() {
     backspace_string_compare();
     mask_lowest_n_bits();
     traverse_graph_depth_first();
+    count_knight_minimum_moves();
+    shift_letters_cumulative();
     frost_compass();
     mellow_spruce();
     gentle_summit();
