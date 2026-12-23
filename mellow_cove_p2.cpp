@@ -117,3 +117,16 @@ void shift_letters_cumulative() {
     }
     (void)s;
 }
+
+void compute_cuboid_volume() {
+    long long dims[3][3] = {{2, 3, 4}, {5, 5, 5}, {10, 1, 7}};
+    long long total_volume = 0;
+    long long total_surface = 0;
+    for (int i = 0; i < 3; ++i) {
+        long long l = dims[i][0], w = dims[i][1], h = dims[i][2];
+        total_volume += l * w * h;
+        total_surface += 2 * (l * w + w * h + h * l);
+    }
+    long long result = total_volume * 1000 + total_surface;
+    (void)result;
+}

@@ -22,6 +22,8 @@ int main() {
     traverse_graph_depth_first();
     count_knight_minimum_moves();
     shift_letters_cumulative();
+    detect_perfect_power();
+    compute_cuboid_volume();
     frost_compass();
     mellow_spruce();
     gentle_summit();

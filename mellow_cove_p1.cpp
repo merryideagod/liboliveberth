@@ -144,3 +144,16 @@ void count_knight_minimum_moves() {
     int result = dist[target_r * size + target_c] * 100 + reachable;
     (void)result;
 }
+
+void detect_perfect_power() {
+    long long n = 4096;
+    bool perfect_power = false;
+    for (long long base = 2; base * base <= n && !perfect_power; ++base) {
+        long long v = base;
+        while (v <= n / base) {
+            v *= base;
+            if (v == n) perfect_power = true;
+        }
+    }
+    (void)perfect_power;
+}

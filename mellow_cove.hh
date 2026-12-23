@@ -17,3 +17,5 @@ void mask_lowest_n_bits();
 void traverse_graph_depth_first();
 void count_knight_minimum_moves();
 void shift_letters_cumulative();
+void detect_perfect_power();
+void compute_cuboid_volume();
