@@ -151,3 +151,25 @@ void find_shortest_word() {
     for (const auto& w : words) if (w.size() < shortest.size()) shortest = w;
     (void)shortest;
 }
+
+void encode_base32_text() {
+    std::string data = "foobar";
+    const std::string alphabet = "ABCDEFGHIJKLMNOPQRSTUVWXYZ234567";
+    std::string encoded;
+    unsigned int buffer = 0u;
+    int bits = 0;
+    for (char ch : data) {
+        buffer = (buffer << 8) | static_cast<unsigned char>(ch);
+        bits += 8;
+        while (bits >= 5) {
+            bits -= 5;
+            encoded += alphabet[(buffer >> bits) & 0x1Fu];
+        }
+    }
+    if (bits > 0) encoded += alphabet[(buffer << (5 - bits)) & 0x1Fu];
+    while (encoded.size() % 8 != 0) {
+        encoded += '=';
+    }
+    std::size_t result = encoded.size();
+    (void)result;
+}

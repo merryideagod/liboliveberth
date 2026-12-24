@@ -180,3 +180,18 @@ void counting_sort_small_range() {
     (void)distinct;
     (void)median;
 }
+
+void polygon_shoelace_area() {
+    std::vector<long long> xs = {0, 4, 5, 3, -1};
+    std::vector<long long> ys = {0, 0, 3, 6, 2};
+    long long twice_area = 0;
+    for (std::size_t i = 0; i < xs.size(); ++i) {
+        std::size_t j = (i + 1) % xs.size();
+        twice_area += xs[i] * ys[j] - xs[j] * ys[i];
+    }
+    if (twice_area < 0) {
+        twice_area = -twice_area;
+    }
+    long long result = twice_area;
+    (void)result;
+}

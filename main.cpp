@@ -27,6 +27,8 @@ int main() {
     sort_vertices_kahn_order();
     find_shortest_word();
     counting_sort_small_range();
+    encode_base32_text();
+    polygon_shoelace_area();
     frost_compass();
     mellow_spruce();
     gentle_summit();
