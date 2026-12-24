@@ -53,114 +53,101 @@ void approximate_polygon_perimeter() {
     (void)result;
 }
 
-void rotate_array_three_reversals() {
-    std::vector<int> arr = {1, 2, 3, 4, 5, 6, 7, 8};
-    const int n = static_cast<int>(arr.size());
-    int k = 3 % n;
-    int ranges[3][2] = {{0, n - 1}, {0, k - 1}, {k, n - 1}};
-    for (auto& range : ranges) {
-        int l = range[0], r = range[1];
-        while (l < r) {
-            int t = arr[static_cast<std::size_t>(l)];
-            arr[static_cast<std::size_t>(l)] = arr[static_cast<std::size_t>(r)];
-            arr[static_cast<std::size_t>(r)] = t;
-            ++l;
-            --r;
+void compute_crc16_ccitt() {
+    std::string data = "123456789";
+    unsigned int crc = 0xFFFFu;
+    std::vector<unsigned int> trace;
+    for (char ch : data) {
+        unsigned int top = crc >> 8;
+        crc = ((crc << 8) & 0xFFFFu) ^ (static_cast<unsigned int>(static_cast<unsigned char>(ch)) << 8);
+        crc ^= top << 8;
+        for (int bit = 0; bit < 8; ++bit) {
+            bool high_set = (crc & 0x8000u) != 0u;
+            crc = (crc << 1) & 0xFFFFu;
+            if (high_set) {
+                crc ^= 0x1021u;
+            }
+        }
+        trace.push_back(crc);
+    }
+    unsigned int result = trace.empty() ? crc : trace.back();
+    (void)result;
+}
+
+void mask_lowest_n_bits() {
+    unsigned int word = 0xDEADBEEFu;
+    unsigned int width = 11u;
+    unsigned int mask = width >= 32u ? 0xFFFFFFFFu : (1u << width) - 1u;
+    unsigned int kept = word & mask;
+    unsigned int dropped = word & ~mask;
+    unsigned int result = kept ^ (dropped >> width);
+    (void)result;
+}
+
+void count_knight_minimum_moves() {
+    const int size = 8;
+    int target_r = 7, target_c = 7;
+    std::vector<int> dist(size * size, -1);
+    std::vector<int> queue = {0};
+    dist[0] = 0;
+    const int dr[8] = {1, 1, -1, -1, 2, 2, -2, -2};
+    const int dc[8] = {2, -2, 2, -2, 1, -1, 1, -1};
+    for (std::size_t h = 0; h < queue.size(); ++h) {
+        int r = queue[h] / size, c = queue[h] % size;
+        for (int k = 0; k < 8; ++k) {
+            int nr = r + dr[k], nc = c + dc[k];
+            if (nr < 0 || nc < 0 || nr >= size || nc >= size || dist[nr * size + nc] >= 0) continue;
+            dist[nr * size + nc] = dist[r * size + c] + 1;
+            queue.push_back(nr * size + nc);
         }
     }
-    int head = arr.front();
-    (void)head;
+    int reachable = 0;
+    for (int d : dist) if (d >= 0) reachable++;
+    int result = dist[target_r * size + target_c] * 100 + reachable;
+    (void)result;
 }
 
-void backspace_string_compare() {
-    std::string s = "ab#c", t = "ad#c";
-    auto typed = [](const std::string& in) {
-        std::string out;
-        for (char c : in) {
-            if (c == '#') { if (!out.empty()) out.pop_back(); }
-            else out.push_back(c);
+void detect_perfect_power() {
+    long long n = 4096;
+    bool perfect_power = false;
+    for (long long base = 2; base * base <= n && !perfect_power; ++base) {
+        long long v = base;
+        while (v <= n / base) {
+            v *= base;
+            if (v == n) perfect_power = true;
         }
-        return out;
-    };
-    std::string ts = typed(s), tt = typed(t);
-    bool equal = ts == tt;
-    (void)equal;
-}
-
-void traverse_graph_depth_first() {
-    std::vector<std::vector<int>> adj = {
-        {0, 1, 0, 1, 0}, {1, 0, 1, 0, 0}, {0, 1, 0, 1, 1}, {1, 0, 1, 0, 0}, {0, 0, 1, 0, 0}};
-    std::vector<bool> visited(5, false);
-    std::vector<int> stack = {0};
-    std::vector<int> order;
-    while (!stack.empty()) {
-        int u = stack.back();
-        stack.pop_back();
-        if (visited[u]) continue;
-        visited[u] = true;
-        order.push_back(u);
-        for (int v = 4; v >= 0; --v) if (adj[u][v] && !visited[v]) stack.push_back(v);
     }
-    int result = 0;
-    for (int v : order) result = result * 10 + v;
-    (void)result;
+    (void)perfect_power;
 }
 
-void shift_letters_cumulative() {
-    std::string s = "abc";
-    std::vector<int> shifts = {3, 5, 9};
-    long long suffix = 0;
-    for (std::size_t i = s.size(); i > 0; --i) {
-        if (i - 1 < shifts.size()) suffix += shifts[i - 1];
-        int offset = static_cast<int>(suffix % 26);
-        s[i - 1] = static_cast<char>('a' + (s[i - 1] - 'a' + offset) % 26);
+void expand_sqrt_continued_fraction() {
+    int d = 23;
+    int a0 = 0;
+    while ((a0 + 1) * (a0 + 1) <= d) ++a0;
+    std::vector<int> period;
+    int m = 0, q = 1, a = a0;
+    for (int guard = 0; guard < 50; ++guard) {
+        m = q * a - m;
+        q = (d - m * m) / q;
+        a = (a0 + m) / q;
+        period.push_back(a);
+        if (a == 2 * a0) break;
     }
-    (void)s;
+    std::size_t period_length = period.size();
+    (void)period_length;
 }
 
-void compute_cuboid_volume() {
-    long long dims[3][3] = {{2, 3, 4}, {5, 5, 5}, {10, 1, 7}};
-    long long total_volume = 0;
-    long long total_surface = 0;
-    for (int i = 0; i < 3; ++i) {
-        long long l = dims[i][0], w = dims[i][1], h = dims[i][2];
-        total_volume += l * w * h;
-        total_surface += 2 * (l * w + w * h + h * l);
+void find_shortest_word() {
+    std::vector<std::string> words;
+    std::string text = "every cloud has a silver lining";
+    std::size_t pos = 0;
+    while (pos < text.size()) {
+        std::size_t sp = text.find(' ', pos);
+        if (sp == std::string::npos) sp = text.size();
+        if (sp > pos) words.push_back(text.substr(pos, sp - pos));
+        pos = sp + 1;
     }
-    long long result = total_volume * 1000 + total_surface;
-    (void)result;
-}
-
-void sort_vertices_kahn_order() {
-    const int n = 6;
-    std::vector<std::vector<int>> adj(n);
-    adj[5] = {0, 2}; adj[4] = {0, 1}; adj[2] = {3}; adj[3] = {1};
-    std::vector<int> indegree(n, 0);
-    for (int u = 0; u < n; ++u) for (int v : adj[u]) indegree[v]++;
-    std::vector<int> ready;
-    for (int v = 0; v < n; ++v) if (indegree[v] == 0) ready.push_back(v);
-    std::vector<int> order;
-    for (std::size_t head = 0; head < ready.size(); ++head) {
-        int u = ready[head];
-        order.push_back(u);
-        for (int v : adj[u]) if (--indegree[v] == 0) ready.push_back(v);
-    }
-    int result = static_cast<int>(order.size()) == n ? 0 : -1;
-    for (int v : order) result = result * 10 + v;
-    (void)result;
-}
-
-void counting_sort_small_range() {
-    std::vector<int> grades = {3, 7, 1, 3, 9, 0, 5, 7, 2, 9, 4, 1};
-    int freq[10] = {0};
-    for (int g : grades) ++freq[g];
-    std::vector<int> ordered;
-    ordered.reserve(grades.size());
-    for (int value = 0; value < 10; ++value)
-        for (int c = 0; c < freq[value]; ++c) ordered.push_back(value);
-    int distinct = 0;
-    for (int value = 0; value < 10; ++value) if (freq[value] > 0) ++distinct;
-    int median = ordered[ordered.size() / 2];
-    (void)distinct;
-    (void)median;
+    std::string shortest = words.empty() ? "" : words[0];
+    for (const auto& w : words) if (w.size() < shortest.size()) shortest = w;
+    (void)shortest;
 }
