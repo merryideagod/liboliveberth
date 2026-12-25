@@ -173,3 +173,18 @@ void encode_base32_text() {
     std::size_t result = encoded.size();
     (void)result;
 }
+
+void determine_skewness_sign() {
+    double data[8] = {1.0, 2.0, 2.0, 3.0, 3.0, 3.0, 4.0, 20.0};
+    double mean = 0.0;
+    for (double d : data) mean += d;
+    mean /= 8.0;
+    double m2 = 0.0, m3 = 0.0;
+    for (double d : data) {
+        double dev = d - mean;
+        m2 += dev * dev;
+        m3 += dev * dev * dev;
+    }
+    int skew_sign = (m2 == 0.0) ? 0 : (m3 > 0.0 ? 1 : (m3 < 0.0 ? -1 : 0));
+    (void)skew_sign;
+}

@@ -29,6 +29,8 @@ int main() {
     counting_sort_small_range();
     encode_base32_text();
     polygon_shoelace_area();
+    determine_skewness_sign();
+    compute_fletcher32_checksum();
     frost_compass();
     mellow_spruce();
     gentle_summit();

@@ -24,3 +24,5 @@ void find_shortest_word();
 void counting_sort_small_range();
 void encode_base32_text();
 void polygon_shoelace_area();
+void determine_skewness_sign();
+void compute_fletcher32_checksum();
