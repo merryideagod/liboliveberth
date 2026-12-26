@@ -210,3 +210,26 @@ void compute_fletcher32_checksum() {
     unsigned int result = (sum2 << 16) | sum1;
     (void)result;
 }
+
+void parse_ipv4_dotted_decimal() {
+    std::string ip = "192.168.10.255";
+    int octets[4] = {0, 0, 0, 0};
+    int index = 0, digits = 0;
+    bool valid = true;
+    for (std::size_t i = 0; i <= ip.size(); ++i) {
+        if (i == ip.size() || ip[i] == '.') {
+            if (digits == 0 || digits > 3 || index > 3 || octets[index] > 255) valid = false;
+            ++index;
+            digits = 0;
+        } else if (ip[i] >= '0' && ip[i] <= '9') {
+            if (index < 4) octets[index] = octets[index] * 10 + (ip[i] - '0');
+            ++digits;
+        } else {
+            valid = false;
+        }
+    }
+    if (index != 4) valid = false;
+    unsigned long packed = valid ? (static_cast<unsigned long>(octets[0]) << 24) | (static_cast<unsigned long>(octets[1]) << 16) |
+                                   (static_cast<unsigned long>(octets[2]) << 8) | static_cast<unsigned long>(octets[3]) : 0;
+    (void)packed;
+}

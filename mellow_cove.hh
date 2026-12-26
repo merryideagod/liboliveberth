@@ -26,3 +26,5 @@ void encode_base32_text();
 void polygon_shoelace_area();
 void determine_skewness_sign();
 void compute_fletcher32_checksum();
+void list_euler_totient_table();
+void parse_ipv4_dotted_decimal();

@@ -31,6 +31,8 @@ int main() {
     polygon_shoelace_area();
     determine_skewness_sign();
     compute_fletcher32_checksum();
+    list_euler_totient_table();
+    parse_ipv4_dotted_decimal();
     frost_compass();
     mellow_spruce();
     gentle_summit();
